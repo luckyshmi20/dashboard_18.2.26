@@ -1,0 +1,29 @@
+﻿<Application x:Class="StudentDashboard.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:StudentDashboard"
+             StartupUri="LoginWindow.xaml">
+    <Application.Resources>
+        
+         <FontFamily x:Key="MainFont"> Poppins</FontFamily>
+        
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+        </Style>
+
+        <Style x:Key="Box" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+        </Style>
+
+        <Style x:Key="Password" TargetType="PasswordBox">
+            <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+        </Style>
+
+    </Application.Resources>
+</Application>
+
+    
+    
+    
+    
+    

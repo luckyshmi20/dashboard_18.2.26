@@ -1,0 +1,113 @@
+﻿<Page x:Class="StudentDashboard.Pages.EventsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:StudentDashboard.Pages"
+      mc:Ignorable="d"
+      Title="EventsPage" Height="450" Width="800">
+
+    <Grid Background="White">
+
+        <!-- PAGE ROWS -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= BANNER ================= -->
+        <Border Grid.Row="0" Background="#94BEFF">
+            <Grid Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                Text="Events"
+                FontSize="30"
+                FontWeight="Bold"
+                VerticalAlignment="Center"/>
+
+                <TextBlock
+                Grid.Column="1"
+                Text="Edit Event"
+                FontSize="20"
+                Margin="0,0,25,0"
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                MouseLeftButtonUp="EditEvent_Click"/>
+
+                <TextBlock
+                Grid.Column="2"
+                Text="Delete Event"
+                FontSize="20"
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                MouseLeftButtonUp="DeleteEvent_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- ================= REST OF PAGE ================= -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT COLUMN: ADD / EDIT -->
+            <StackPanel Grid.Column="0" Margin="5">
+                <TextBlock
+                Text="Add Events"
+                FontSize="16"
+                FontWeight="Bold"/>
+
+                <TextBox x:Name="TitleBox" Text="Event title" Margin="0,10,0,0"/>
+                <TextBox x:Name="DetailsBox" Text="Event details" Margin="0,10,0,0"/>
+                <DatePicker x:Name="DatePicker" Margin="0,10,0,0"/>
+
+                <Button
+                Content="Add Event"
+                Margin="0,10,0,0"
+                Click="AddEvent_Click"/>
+
+                <TextBlock
+                Text="View Events"
+                FontSize="16"
+                FontWeight="Bold"
+                Margin="0,10,0,0"/>
+
+                <DatePicker x:Name="DatePicker2" Margin="0,10,0,0"/>
+
+                <ComboBox x:Name="RangeSelector" Margin="0,10,0,0" SelectionChanged="SelectionChanged">
+                    <ComboBoxItem Content="Day" IsSelected="True"/>
+                    <ComboBoxItem Content="Week" />
+                    <ComboBoxItem Content="Month"/>
+                </ComboBox>
+
+                <Button
+                Content="View Events"
+                Margin="0,10,0,0"
+                Click="ViewEvent_Click"/>
+            </StackPanel>
+
+            <!-- RIGHT COLUMN: VIEW EVENTS -->
+            <StackPanel Grid.Column="1" Margin="10">
+                <ListView x:Name="EventsList" SelectionChanged="SelectionChanged" >
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Title" DisplayMemberBinding="{Binding EventTitle}" />
+                            <GridViewColumn Header="Details" DisplayMemberBinding="{Binding EventDetails}" />
+                            <GridViewColumn Header="Date" DisplayMemberBinding="{Binding EventDate}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- where events list will go -->
+
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</Page>

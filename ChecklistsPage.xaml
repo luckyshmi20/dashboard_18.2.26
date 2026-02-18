@@ -1,0 +1,132 @@
+﻿<Page x:Class="StudentDashboard.Pages.ChecklistsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:StudentDashboard"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ChecklistsPage" Background="White">
+    <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Title -->
+                <RowDefinition Height="*"/>
+                <!-- Task List -->
+                <RowDefinition Height="Auto"/>
+                <!-- Add Button -->
+            </Grid.RowDefinitions>
+
+            <!-- Page Title -->
+            <Border Grid.Row="0" Background="#94BEFF" Height="70">
+                <Grid Margin="20">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Main heading -->
+                    <TextBlock
+                Text="Checklists"
+                FontSize="30"
+                Foreground="Black"
+                VerticalAlignment="Center" Margin="324,0,-324,0" />
+                </Grid>
+            </Border>
+
+            <!-- Task List -->
+            <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Padding="10"
+                BorderBrush="#E1E1E1"
+                BorderThickness="1">
+                <StackPanel>
+
+                    <TextBlock
+                Text="Upcoming Tasks"
+                FontSize="18"/>
+
+                    <ComboBox 
+                    x:Name="SortTasks"
+                    Margin="0,10,10,0"
+                    FontSize="16"
+                    SelectionChanged="SortComboBox_SelectionChanged">
+
+                        <ComboBoxItem Content="DueDate" IsSelected="True"/>
+                        <ComboBoxItem Content="Subject"/>
+                    </ComboBox>
+
+                    <ListView 
+                x:Name="TaskListView"
+                Background="Transparent"
+                BorderThickness="0">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border Margin="0,5"
+                                Padding="10"
+                                Background="#FAFAFA"
+                                CornerRadius="8"
+                                BorderBrush="#E8E8E8"
+                                BorderThickness="1">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Checkbox -->
+                                        <CheckBox IsChecked="{Binding IsCompleted}"
+                                          VerticalAlignment="Top"
+                                          Margin="5"/>
+
+                                        <!-- Task Info -->
+                                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+
+                                            <TextBlock Text="{Binding Title}"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="#2F3640"/>
+
+                                            <TextBlock Text="{Binding DueDate, StringFormat='Due: {0:dd MMM yyyy}'}"
+                                               FontSize="12"
+                                               Foreground="#718093"
+                                               Margin="0,4,0,0"/>
+
+                                            <TextBlock Text="{Binding Category}"
+                                               FontSize="12"
+                                               Foreground="#40739E"
+                                               Margin="0,2,0,0"/>
+
+                                        </StackPanel>
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- Add Task Button -->
+            <Button Grid.Row="2"
+                Content="+ Add Task"
+                Height="45"
+                Margin="10,10,10,10"
+                Background="#729DE0"
+                Foreground="Black"
+                FontWeight="SemiBold"
+                BorderThickness="0"
+                Cursor="Hand"
+                HorizontalAlignment="Stretch"/>
+        </Grid>
+</Page>
+
